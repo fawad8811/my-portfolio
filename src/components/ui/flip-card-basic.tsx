@@ -29,8 +29,8 @@ export function FlipCardBasic({ front, back, className }: FlipCardBasicProps) {
   };
 
   const cardVariants = {
-    front: { rotateY: 0, transition: { duration: 0.45, ease: "easeOut" } },
-    back: { rotateY: 180, transition: { duration: 0.45, ease: "easeOut" } },
+    front: { rotateY: 0, transition: { duration: 0.45 } },
+    back: { rotateY: 180, transition: { duration: 0.45 } },
   };
 
   return (
