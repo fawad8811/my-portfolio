@@ -8,7 +8,10 @@ type CardContainerProps = {
   className?: string;
 };
 
-type CardBodyProps = React.HTMLAttributes<HTMLDivElement>;
+type CardBodyProps = React.HTMLAttributes<HTMLDivElement> & {
+  /** When true, no mouse-follow tilt animation */
+  disable3D?: boolean;
+};
 
 type CardItemProps = {
   children: React.ReactNode;
@@ -45,7 +48,7 @@ export function CardContainer({ children, className }: CardContainerProps) {
         )}
       >
         <div
-          className="relative h-full w-full"
+          className="relative h-full w-full cursor-pointer"
           onMouseEnter={() => setIsHovering(true)}
           onMouseLeave={() => setIsHovering(false)}
         >
@@ -57,11 +60,12 @@ export function CardContainer({ children, className }: CardContainerProps) {
 }
 
 export const CardBody = React.forwardRef<HTMLDivElement, CardBodyProps>(
-  ({ className, children, ...props }, ref) => {
+  ({ className, children, disable3D = false, ...props }, ref) => {
     const containerRef = React.useRef<HTMLDivElement | null>(null);
     const [rotation, setRotation] = React.useState({ x: 0, y: 0 });
 
     const handleMouseMove = (event: React.MouseEvent<HTMLDivElement>) => {
+      if (disable3D) return;
       const rect = containerRef.current?.getBoundingClientRect();
       if (!rect) return;
       const x = event.clientX - rect.left;
@@ -75,7 +79,7 @@ export const CardBody = React.forwardRef<HTMLDivElement, CardBodyProps>(
     };
 
     const handleLeave = () => {
-      setRotation({ x: 0, y: 0 });
+      if (!disable3D) setRotation({ x: 0, y: 0 });
     };
 
     return (
@@ -89,7 +93,7 @@ export const CardBody = React.forwardRef<HTMLDivElement, CardBodyProps>(
         onMouseLeave={handleLeave}
         style={{
           transformStyle: "preserve-3d",
-          transform: `rotateX(${rotation.x}deg) rotateY(${rotation.y}deg)`,
+          transform: disable3D ? undefined : `rotateX(${rotation.x}deg) rotateY(${rotation.y}deg)`,
           transition: "transform 150ms ease-out",
         }}
         className={cn(
