@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { HexagonBackground } from "@/components/animate-ui/components/backgrounds/hexagon";
 import { Button } from "@/components/ui/button";
 import { NoiseBackground } from "@/components/ui/noise-background";
 import { ThreeDCardDemo } from "./three-d-card-demo";
@@ -53,11 +54,24 @@ function RotatingWord() {
 }
 
 export function HomeHero() {
+  const [mousePosition, setMousePosition] = useState<{
+    x: number;
+    y: number;
+  } | null>(null);
+
   return (
     <section
       id="home"
-      className="relative overflow-hidden border-b border-zinc-200/80 bg-gradient-to-b from-zinc-50 via-white to-zinc-50/60 px-4 pb-16 pt-10 dark:from-zinc-950 dark:via-zinc-950 dark:to-zinc-900/40 sm:px-6 lg:px-8 lg:pb-20 lg:pt-16"
+      className="relative overflow-hidden border-b border-zinc-200/80 px-4 pb-16 pt-10 sm:px-6 lg:px-8 lg:pb-20 lg:pt-16"
+      onMouseMove={(e) =>
+        setMousePosition({ x: e.clientX, y: e.clientY })
+      }
+      onMouseLeave={() => setMousePosition(null)}
     >
+      <HexagonBackground
+        className="absolute inset-0"
+        mousePosition={mousePosition}
+      />
       <div className="pointer-events-none absolute inset-0">
         <div className="absolute -left-40 top-0 h-64 w-64 rounded-full bg-[radial-gradient(circle_at_center,_#6366f180,_transparent_60%)] opacity-60 blur-3xl dark:opacity-70" />
         <div className="absolute bottom-0 right-[-80px] h-72 w-72 rounded-full bg-[radial-gradient(circle_at_center,_#ec489980,_transparent_60%)] opacity-60 blur-3xl dark:opacity-70" />

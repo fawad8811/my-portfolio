@@ -57,7 +57,7 @@ export function CursorDot() {
 
   return (
     <div
-      className={`pointer-events-none fixed left-0 top-0 z-[1000] h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border border-zinc-500/70 bg-zinc-900/85 shadow-[0_0_0_1px_rgba(0,0,0,0.2)] backdrop-blur-sm transition-opacity duration-150 ${
+      className={`pointer-events-none fixed left-0 top-0 z-[1000] h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border border-zinc-500/70 bg-zinc-900/85 shadow-[0_0_0_1px_rgba(0,0,0,0.2)] backdrop-blur-sm transition-opacity duration-150 dark:border-white/70 dark:bg-white/85 dark:shadow-[0_0_0_1px_rgba(255,255,255,0.3)] ${
         visible ? "opacity-100" : "opacity-0"
       }`}
       style={{

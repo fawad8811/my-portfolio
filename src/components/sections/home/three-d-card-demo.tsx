@@ -6,7 +6,7 @@ import { CardBody, CardContainer, CardItem } from "@/components/ui/3d-card";
 export function ThreeDCardDemo() {
   return (
     <CardContainer className="inter-var">
-      <CardBody className="bg-gray-50 relative group/card dark:hover:shadow-2xl dark:hover:shadow-emerald-500/[0.15] dark:bg-black dark:border-white/[0.12] border-black/[0.06] w-auto sm:w-[26rem] h-auto rounded-xl p-5 border">
+      <CardBody disable3D className="bg-gray-50 relative group/card dark:hover:shadow-2xl dark:hover:shadow-emerald-500/[0.15] dark:bg-black dark:border-white/[0.12] border-black/[0.06] w-auto sm:w-[26rem] h-auto rounded-xl p-5 border">
         <CardItem
           translateZ={50}
           className="text-sm font-semibold text-neutral-700 dark:text-white"

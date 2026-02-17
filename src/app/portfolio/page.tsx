@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { appsRecord } from "@/data/appsRecord";
 import { caseStudies } from "@/data/caseStudies";
 import { Card } from "@/components/ui/card";
+import portfolioAppImages from "@/data/portfolio-app-images.json";
 
 export const metadata: Metadata = {
   title: "Portfolio",
@@ -69,6 +71,78 @@ export default function PortfolioPage() {
             </Link>
           </Card>
         ))}
+      </section>
+
+      <section className="mt-14">
+        <h2 className="text-lg font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
+          My Apps
+        </h2>
+        <p className="mt-2 max-w-2xl text-sm text-zinc-600 dark:text-zinc-300">
+          Apps I&apos;ve designed or built—Figma, Play Store, App Store, and web
+          links where available.
+        </p>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {appsRecord.map((app) => {
+            const links = [
+              { label: "Figma", url: app.figma?.trim() },
+              { label: "Android", url: app.android?.trim() },
+              { label: "iOS", url: app.ios?.trim() },
+              { label: "Web", url: app.web?.trim() },
+            ].filter((l) => l.url);
+            const imageUrl =
+              app.image ||
+              (portfolioAppImages as Record<string, string>)[app.slug] ||
+              null;
+            return (
+              <Link
+                key={app.slug}
+                href={`/portfolio/app/${app.slug}`}
+                className="group block"
+              >
+                <Card className="flex h-full flex-col overflow-hidden transition hover:shadow-md">
+                  {/* Image or placeholder */}
+                  <div className="relative aspect-video w-full bg-zinc-100 dark:bg-zinc-900">
+                    {imageUrl ? (
+                      <img
+                        src={imageUrl}
+                        alt=""
+                        className="h-full w-full object-cover transition group-hover:scale-[1.02]"
+                      />
+                    ) : (
+                      <div
+                        className="flex h-full w-full items-center justify-center text-zinc-400 dark:text-zinc-500"
+                        aria-hidden
+                      >
+                        <span className="text-xs">No image</span>
+                      </div>
+                    )}
+                  </div>
+                  <div className="flex flex-1 flex-col justify-between gap-2 p-4">
+                    <h3 className="text-sm font-semibold text-zinc-950 dark:text-zinc-50 group-hover:underline">
+                      {app.name}
+                    </h3>
+                    <div className="flex flex-wrap gap-1.5">
+                      {links.length > 0 ? (
+                        links.map((l) => (
+                          <span
+                            key={l.label}
+                            className="rounded-full border border-zinc-200 bg-zinc-50 px-2.5 py-0.5 text-[11px] font-medium text-zinc-700 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200"
+                          >
+                            {l.label}
+                          </span>
+                        ))
+                      ) : (
+                        <span className="text-[11px] text-zinc-500 dark:text-zinc-400">
+                          Links TBD
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                </Card>
+              </Link>
+            );
+          })}
+        </div>
       </section>
     </div>
   );
